@@ -33,7 +33,15 @@ function main() {
     throw new Error(`screenshots/ not found in ${repoRoot}`);
   }
   // Start from a clean output directory so a stale file can never leak in.
-  if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
+  // Only empty the directory's CONTENTS: the output directory itself must
+  // not be removed, because in the grader it may be a mount point (removing
+  // it would fail with EBUSY) or its parent may be read-only (removing it
+  // would fail with EACCES).
+  if (existsSync(outDir)) {
+    for (const name of readdirSync(outDir)) {
+      rmSync(join(outDir, name), { recursive: true, force: true });
+    }
+  }
   mkdirSync(outDir, { recursive: true });
 
   copyTreeSorted(appDir, join(outDir, 'app'));

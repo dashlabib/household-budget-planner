@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth — Household Budget Planner</title>
+<meta name="description" content="Hearth is a household budget planner that runs entirely offline in the browser: track income and spending, plan each category's monthly budget, save toward goals, and see where the money goes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4552d'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia' font-weight='bold' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text"><strong>Hearth</strong><span>Household Budget Planner</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#/" data-nav="/">Dashboard</a>
+      <a href="#/transactions" data-nav="/transactions">Transactions</a>
+      <a href="#/budget" data-nav="/budget">Budget</a>
+      <a href="#/goals" data-nav="/goals">Goals</a>
+      <a href="#/reports" data-nav="/reports">Reports</a>
+      <a href="#/planner" data-nav="/planner">50/30/20</a>
+      <a href="#/about" data-nav="/about">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Hearth — a demo household budget planner. All data is stored locally in your browser; nothing is sent anywhere. Figures are in US dollars and the Alvarez household is fictional.</p>
+  </div>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
